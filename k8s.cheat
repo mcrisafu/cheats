@@ -1,0 +1,6 @@
+% kubernetes, k8s
+
+# Copy secret to different namespace
+kubectl get secret <secret_to_copy> -n <namespace_to_copy_from> -o json \
+ | jq 'del(.metadata["namespace","creationTimestamp","resourceVersion","selfLink","uid", "ownerReferences"])' \
+ | kubectl apply -n <namespace_to_copy_to> -f -
